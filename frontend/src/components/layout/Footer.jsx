@@ -5,15 +5,15 @@ export default function Footer() {
     <footer className="bg-gray-900 text-gray-300 mt-auto">
       <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8">
         <div>
-          <h3 className="text-white font-bold text-lg">☀️ SolarTech</h3>
+          <h3 className="text-white font-bold text-lg">☀️ SunSource</h3>
           <p className="text-sm mt-2 text-gray-400">
             Venta e instalación de sistemas fotovoltaicos.
           </p>
         </div>
         <div>
           <h4 className="text-white font-semibold mb-2">Contacto</h4>
-          <p className="text-sm">info@solartech.com</p>
-          <p className="text-sm">+53 5555 5555</p>
+          <p className="text-sm">lucho45tele@gmail.com</p>
+          <p className="text-sm">+53 5559 1747</p>
         </div>
         <div>
           <h4 className="text-white font-semibold mb-2">Enlaces</h4>
@@ -24,7 +24,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-gray-800 py-4 text-center text-xs text-gray-500">
-        © {new Date().getFullYear()} SolarTech. Todos los derechos reservados.
+        © {new Date().getFullYear()} SunSource. Todos los derechos reservados.
       </div>
     </footer>
   )

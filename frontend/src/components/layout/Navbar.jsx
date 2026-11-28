@@ -4,6 +4,7 @@ const links = [
   { to: '/', label: 'Inicio' },
   { to: '/productos', label: 'Tienda' },
   { to: '/instalacion', label: 'Instalación' },
+  {to: '/nosotros', label:'Sobre Nosotros'}
 ]
 
 export default function Navbar() {
@@ -12,7 +13,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 text-xl font-bold text-gray-900">
           <span className="text-2xl">☀️</span>
-          Solar<span className="text-amber-500">Tech</span>
+          <span>Sun<span className="text-amber-500">Source</span></span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm">
@@ -32,12 +33,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <Link
-          to="/instalacion"
-          className="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm"
-        >
-          Solicitar instalación
-        </Link>
+      
       </div>
     </header>
   )
