@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import CatalogoPage from './pages/CatalogoPage'
 import ProductoDetallePage from './pages/ProductoDetallePage'
 import InstalacionPage from './pages/InstalacionPage'
+import AdminProductosPage from './pages/AdminProductosPage'
 
 export default function App() {
   return (
@@ -13,6 +14,9 @@ export default function App() {
         <Route path="/productos" element={<CatalogoPage />} />
         <Route path="/productos/:id" element={<ProductoDetallePage />} />
         <Route path="/instalacion" element={<InstalacionPage />} />
+        
+        {/* Ruta de Administración */}
+        <Route path="/admin/productos" element={<AdminProductosPage />} />
       </Route>
     </Routes>
   )
