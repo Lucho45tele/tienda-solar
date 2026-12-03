@@ -1,8 +1,6 @@
 from datetime import datetime
 from decimal import Decimal
-
 from pydantic import BaseModel, ConfigDict
-
 
 class SolicitudInstalacionCreate(BaseModel):
     nombre: str
@@ -15,6 +13,8 @@ class SolicitudInstalacionCreate(BaseModel):
     tipo_techo: str | None = None
     mensaje: str | None = None
 
+class SolicitudEstadoUpdate(BaseModel):
+    estado: str
 
 class SolicitudInstalacionOut(SolicitudInstalacionCreate):
     id: int
