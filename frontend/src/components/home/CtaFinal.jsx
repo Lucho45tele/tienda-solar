@@ -15,7 +15,7 @@ export default function CtaFinal() {
           to="/instalacion"
           className="inline-block bg-gray-900 hover:bg-gray-800 text-white font-bold text-lg px-10 py-4 rounded-lg shadow-xl transition-transform hover:-translate-y-1"
         >
-          Solicitar cotización gratis
+          Solicita tu instalacion ya
         </Link>
       </div>
     </section>

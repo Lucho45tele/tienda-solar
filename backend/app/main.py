@@ -5,6 +5,7 @@ from app.api.v1.router import api_router
 
 app = FastAPI(title="Tienda Solar API", version="0.1.0")
 
+# Arreglo del CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -14,7 +15,6 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
-
 
 @app.get("/")
 def root():

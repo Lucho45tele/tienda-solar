@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300 mt-auto">
+    <footer id="contacto" className="bg-gray-900 text-gray-300 mt-auto">
       <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8">
         <div>
           <h3 className="text-white font-bold text-lg">☀️ SunSource</h3>
