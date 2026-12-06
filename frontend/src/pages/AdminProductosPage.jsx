@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   listarProductos, crearProducto, actualizarProducto, eliminarProducto,
   subirImagenProducto, eliminarImagenProducto
@@ -11,7 +12,6 @@ export default function AdminProductosPage() {
   const [error, setError] = useState(null)
   const [cargandoAccion, setCargandoAccion] = useState(false)
 
-  // Estados para el Modal / Formulario
   const [modalAbierto, setModalAbierto] = useState(false)
   const [editandoId, setEditandoId] = useState(null)
   const [form, setForm] = useState(formInicial)
@@ -122,17 +122,25 @@ export default function AdminProductosPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Panel de Productos</h1>
           <p className="text-gray-600 mt-1">Gestiona el inventario y las imágenes de tu tienda.</p>
         </div>
-        <button
-          onClick={abrirCrear}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-6 rounded-lg transition"
-        >
-          + Nuevo Producto
-        </button>
+        <div className="flex gap-3">
+          <Link 
+            to="/admin/solicitudes" 
+            className="bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold py-2 px-4 rounded-lg transition text-sm"
+          >
+            Ver Solicitudes →
+          </Link>
+          <button
+            onClick={abrirCrear}
+            className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-6 rounded-lg transition"
+          >
+            + Nuevo Producto
+          </button>
+        </div>
       </div>
 
       {error && <div className="bg-red-100 text-red-700 p-4 rounded mb-6">{error}</div>}

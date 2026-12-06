@@ -73,7 +73,7 @@ export default function AdminSolicitudesPage() {
           <p className="text-gray-600 mt-1">Gestiona los clientes interesados en tus servicios.</p>
         </div>
         <Link to="/admin/productos" className="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition text-sm">
-          Ir a Productos →
+          ← Volver a Productos
         </Link>
       </div>
 
@@ -156,7 +156,6 @@ export default function AdminSolicitudesPage() {
         </table>
       </div>
 
-      {/* Modal de Detalles (se mantiene igual, omito el código aquí por brevedad, pero NO LO BORRES) */}
       {seleccionada && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col">
