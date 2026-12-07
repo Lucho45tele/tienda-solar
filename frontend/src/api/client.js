@@ -1,9 +1,9 @@
-import axios from 'axios'
 
-export const api = axios.create({
-  baseURL: 'http://localhost:8000',
-})
+import axios from 'axios';
 
+const api = axios.create({
+  baseURL: 'https://tienda-solar.fastapicloud.dev', // <--- FORZAMOS LA URL AQUÍ
+});
 // Interceptor: añade el token a cada petición si existe
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('sunsource_token')
