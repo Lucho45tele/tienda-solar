@@ -14,6 +14,6 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-print("🔍 VARIABLES EN EL SERVIDOR:", [k for k in os.environ.keys() if "DATABASE" in k or "CLOUDINARY" in k])
+
 
 settings = Settings()
