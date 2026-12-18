@@ -8,6 +8,9 @@ connect_args = {}
 if "supabase" in url and "sslmode=" not in url:
     connect_args["sslmode"] = "require"
 
+if ":6543" in url:
+    connect_args["prepare_threshold"] = None
+
 engine = create_engine(
     url,
     pool_pre_ping=True,
