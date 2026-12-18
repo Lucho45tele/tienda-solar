@@ -1,27 +1,32 @@
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
+import os
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 from app.core.config import settings
 
-# 1. Creamos el motor asíncrono.
-# El connect_args es CRUCIAL para el Transaction Pooler (puerto 6543) de Supabase.
-engine = create_async_engine(
-    settings.DATABASE_URL,
-    connect_args={"statement_cache_size": 0},
-    echo=False, # Cámbialo a True si quieres ver las consultas SQL en consola
+url = settings.DATABASE_URL
+connect_args = {}
+if "supabase" in url and "sslmode=" not in url:
+    connect_args["sslmode"] = "require"
+
+engine = create_engine(
+    url,
+    pool_pre_ping=True,
+    pool_recycle=1800,
+    pool_size=5,
+    max_overflow=10,
+    connect_args=connect_args,
+    echo=False,
 )
 
-# 2. Creamos la fábrica de sesiones asíncronas
-AsyncSessionLocal = async_sessionmaker(
-    bind=engine,
-    class_=AsyncSession,
+SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
-    expire_on_commit=False,
+    bind=engine,
 )
 
-# 3. La función get_db que estábamos buscando
-async def get_db():
-    async with AsyncSessionLocal() as session:
-        try:
-            yield session
-        finally:
-            await session.close()
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
