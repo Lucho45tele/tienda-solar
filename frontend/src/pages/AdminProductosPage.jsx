@@ -145,7 +145,7 @@ export default function AdminProductosPage() {
 
       {error && <div className="bg-red-100 text-red-700 p-4 rounded mb-6">{error}</div>}
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="bg-white rounded-lg shadow overflow-x-auto">
         <table className="w-full text-left">
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
